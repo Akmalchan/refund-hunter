@@ -45,6 +45,18 @@ Airlines win because passengers don't know the rules and can't check the sky. **
 
 ---
 
+## 🎯 Built for the judging rubric
+
+| Criterion | How Refund Hunter delivers | Proof in code |
+|---|---|---|
+| 💼 **Hireability: a real product** | Solves a concrete, recurring, money-on-the-table problem for every flyer. Clear user, clear outcome (cash), clear revenue (success fee). Ships today in ASI:One with zero install. | [`hunt()`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L175) end-to-end case pipeline |
+| ⚙️ **Functionality: it actually works** | Live end-to-end runs in ASI:One: real METAR pulled, rules evaluated, 3 negotiation rounds, ruling, letter, card, voice, payment request. See the [shared chat](https://asi1.ai/shared-chat/be8051cd-9beb-4207-8925-b587649242ec). | [`fetch_weather()`](https://github.com/Akmalchan/refund-hunter/blob/main/rh_core.py#L48) · [`evaluate()`](https://github.com/Akmalchan/refund-hunter/blob/main/rh_core.py#L116) |
+| 🧠 **Fetch.ai tech depth** | Chat Protocol, **Payment Protocol (seller role)**, interactive **ReviewCardPayload** cards, 3 custom typed protocols, `send_and_receive` agent-to-agent calls, mailbox + Almanac, ASI:One LLM, 3 marketplace agents | [`payment protocol`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L38) · [`card`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L316) · [`custom protocols`](https://github.com/Akmalchan/refund-hunter/blob/main/rh_agents.py#L29) |
+| ✨ **UX** | One message in, live courtroom streamed out step by step, one clean card with the amount, 🎅 "Read it to me" voice, one-tap "I got paid" | [`LIVE_STEPS`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L81) · [`Runware TTS`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L348) |
+| 🚀 **Innovation** | First agent "court" for passenger rights: adversarial agent-vs-agent negotiation + independent ombudsman + hard physical evidence (aviation weather) to falsify the airline's excuse | [`ask_desk()`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L140) · [`ask_ombudsman()`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L155) |
+
+---
+
 ## 🏛️ The flight court (what happens in ~70 seconds, streamed live into the chat)
 
 ```mermaid
@@ -112,6 +124,36 @@ Thanks to all three builders. 🙏
 - **ASI:One LLM** (`asi1-mini`) for extraction, negotiation, ruling and letter writing
 - **Live courtroom streaming:** every step (case opened → data masked → weather checked → law → 3 rounds → ruling) is pushed to the user as its own ASI:One message the moment it happens, via `ctx.send` mid-handler
 - **Inline agent-to-agent calls** with `ctx.send_and_receive`, so bought marketplace agents answer inside the same case run; the ombudsman and the claim letter run in parallel with `asyncio.gather`
+
+## 📈 Built to scale
+
+Refund Hunter is a **network of independent agents**, not a monolith, so every piece scales and swaps on its own:
+
+- **Horizontally scalable by design.** Every specialist (witness, desk, ombudsman) is a stateless uAgent behind a typed protocol. Run 1 or 100 of each behind the same address scheme; the orchestrator just fans out with `send_and_receive`.
+- **Pluggable evidence.** The Weather Witness speaks a typed `WeatherRequest/WeatherReport` contract. Any new evidence agent (flight status, ATC delay programs, crew-timeout data) drops in with the same pattern, no orchestrator rewrite.
+- **Pluggable law.** The rules engine is deterministic and data-driven: adding a jurisdiction is adding a rule table, not retraining a model. 4 rulebooks today.
+- **Marketplace-native.** Refund Hunter already composes agents from 3 independent sellers. It can **buy** new capabilities from the Agentverse marketplace as they appear, and **sell** its own sub-agents (Weather Witness, Ombudsman) to other builders.
+- **Privacy-first pipeline.** Personal data is masked by a dedicated agent before any LLM call, so the system can grow into regulated use cases without re-architecting.
+- **Monetized from day one.** Success fees settle agent-to-agent through the Fetch.ai Payment Protocol: no checkout page, no Stripe integration, no user accounts.
+
+## 🗺️ Roadmap: where this goes next
+
+| Phase | What ships | Why it's a straight line from today's code |
+|---|---|---|
+| **Now ✅** | US DOT, EU261, UK261, Canada APPR · METAR evidence · 3-round negotiation · ruling · claim letter · voice · Payment Protocol | Live on Agentverse + ASI:One |
+| **Next** | 📧 **Gmail inbox agent:** auto-detects cancellation emails and opens the case for you · 📤 sends the claim letter to the airline's claims address · ⏰ follow-up agent that escalates to DOT on day 8 | Same Chat Protocol pattern as the bought agents; letter already generated |
+| **Then** | 🧳 Lost/delayed baggage (Montreal Convention), 🚆 rail (EU rail passenger rights), 🏨 hotel and travel-insurance claims | New rule tables + new evidence agents, same court |
+| **Scale** | 🏢 **B2B:** travel agencies, corporate travel desks and credit-card benefit programs run Refund Hunter for all their travelers · 🌍 more jurisdictions (Brazil, Turkey, India, Israel all have passenger-rights laws) | Agents are stateless and parallel; jurisdictions are data |
+| **Platform** | ⚖️ **Consumer-rights court as a service:** the same witness → negotiation → ombudsman pattern for subscriptions, deliveries, bank fees, utility outages | The court is generic; only the rulebook and witnesses change |
+
+## 💰 Business model
+
+- **Free unless you win.** Users pay nothing upfront. After the airline pays, they tap **💸 I got paid** and settle a small success fee via the Fetch.ai Payment Protocol ([`RequestPayment`](https://github.com/Akmalchan/refund-hunter/blob/main/refund_hunter.py#L354)).
+- **Aligned incentives.** Refund Hunter only earns when the passenger gets their money, so the agents are built to win, not to upsell.
+- **Near-zero marginal cost.** A full case is a handful of small LLM calls plus free public aviation weather data. Margins grow with volume.
+- **Marketplace revenue.** Specialist sub-agents (Weather Witness, Ombudsman) can be listed and sold to other builders on Agentverse.
+
+---
 
 ## 🚀 Run it
 
