@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Hunter · cash, not a voucher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="landing.css">
+<style>
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+  .step-on{background:var(--dv-ink)!important;color:var(--dv-bg)!important}
+  .step-on .dv-silk{color:var(--dv-lime)!important}
+  .step-on p{color:#cfc9bc!important}
+  .msg{opacity:0;transform:translateY(10px);transition:opacity 400ms steps(4),transform 400ms steps(4)}
+  .msg.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="dv dv-grid min-h-screen overflow-x-hidden">
+  <div class="dv-grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 border-b-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-8">
+      <a href="#top" class="flex items-center gap-2.5"><svg class="size-6 pmark" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg><span class="dv-pixel text-[19px] font-semibold">Refund Hunter</span></a>
+      <nav class="ml-auto hidden items-center gap-7 text-[14px] font-medium text-[var(--dv-mute)] md:flex">
+        <a href="#problem" class="hover:text-[var(--dv-ink)]">Problem</a>
+        <a href="#how" class="hover:text-[var(--dv-ink)]">How it works</a>
+        <a href="#fight" class="hover:text-[var(--dv-ink)]">The fight</a>
+        <a href="#evidence" class="hover:text-[var(--dv-ink)]">Evidence</a>
+        <a href="#market" class="hover:text-[var(--dv-ink)]">Marketplace</a>
+      </nav>
+      <a href="https://github.com/Akmalchan/refund-hunter" target="_blank" class="dv-silk ml-auto text-[12px] text-[var(--dv-ink)] underline decoration-dotted underline-offset-4 md:ml-0">GitHub</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative overflow-hidden">
+    <canvas id="dither" class="absolute inset-0 h-full w-full" style="image-rendering:pixelated;background:#f3f0e8"></canvas>
+    <div class="pointer-events-none absolute inset-0 bg-[rgba(243,240,232,0.78)] md:bg-[linear-gradient(90deg,rgba(243,240,232,0.97)_0%,rgba(243,240,232,0.85)_40%,rgba(243,240,232,0)_72%)]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--dv-bg)]"></div>
+    <div class="relative mx-auto flex min-h-[calc(100svh-56px)] max-w-6xl flex-col justify-center px-4 py-20 sm:px-8">
+      <div class="dv-silk mb-7 inline-flex w-fit items-center gap-2 border-2 border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2.5 py-1.5 text-[11px] text-[var(--dv-ink)]">
+        <span class="dv-blink size-2 bg-[var(--dv-hot)]"></span>9 agents · Fetch.ai · ASI:One
+      </div>
+      <h1 class="dv-pixel text-[84px] font-bold leading-[0.88] tracking-[-0.02em] sm:text-[112px] lg:text-[136px]">Refund<br>Hunter<span class="text-[var(--dv-hot-ink)]">.</span></h1>
+      <p class="mt-8 max-w-[38rem] text-[20px] font-medium leading-snug text-[var(--dv-ink)] sm:text-[26px]">
+        Your flight got cancelled. They offered a voucher. You're owed <span class="bg-[var(--dv-lime)] px-1">cash</span>. A court of AI agents gets it back.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a href="https://asi1.ai" target="_blank" class="dv-cta">Try @refund-hunter <span class="dv-arrow">→</span></a>
+        <a href="#how" class="text-[15px] font-medium text-[var(--dv-ink)] underline decoration-dotted underline-offset-4">See how it works</a>
+      </div>
+      <dl class="mt-16 grid max-w-2xl grid-cols-3 gap-[2px] border-2 border-[var(--dv-ink)] bg-[var(--dv-ink)]">
+        <div class="bg-[var(--dv-panel)] px-3 py-3 sm:px-4"><dt class="dv-num text-[18px] sm:text-[26px]">$200 → $389</dt><dd class="mt-1 text-[12px] leading-snug text-[var(--dv-mute)] sm:text-[13px]">voucher → cash</dd></div>
+        <div class="bg-[var(--dv-panel)] px-3 py-3 sm:px-4"><dt class="dv-num text-[18px] sm:text-[26px]">9 agents</dt><dd class="mt-1 text-[12px] leading-snug text-[var(--dv-mute)] sm:text-[13px]">3 bought on the marketplace</dd></div>
+        <div class="bg-[var(--dv-panel)] px-3 py-3 sm:px-4"><dt class="dv-num text-[18px] sm:text-[26px]">~70 s</dt><dd class="mt-1 text-[12px] leading-snug text-[var(--dv-mute)] sm:text-[13px]">email to ruling + letter</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 01 PROBLEM -->
+  <section id="problem" class="relative border-t-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>01</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">The problem</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">Airlines bet you<br>don't know the rules.</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-[var(--dv-mute)] sm:text-[21px]">Since Oct 28, 2024, US law says a cancelled flight means an automatic cash refund, whatever the cause. Airlines still blame the weather and push vouchers.</p>
+      </div>
+      <div class="rise-group grid gap-px border border-[var(--dv-line)] bg-[var(--dv-line)] md:grid-cols-4">
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">A · Deadline</div><div class="dv-num mt-4 text-[64px] leading-none"><span data-tick="7">0</span></div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">business days to refund a card payment (14 CFR Part 260)</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">B · Owed</div><div class="dv-num mt-4 text-[64px] leading-none"><span data-tick="100">0</span>%</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">of the ticket, in cash, if the flight is cancelled and you don't fly</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">C · EU261</div><div class="dv-num mt-4 text-[64px] leading-none">€<span data-tick="600">0</span></div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">max extra compensation per passenger, unless weather was truly severe</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">D · Voucher</div><div class="dv-num mt-4 text-[64px] leading-none text-[var(--dv-hot-ink)]">$0</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">cash you get if you take the voucher and never ask</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 HOW -->
+  <section id="how" class="relative border-t-2 border-[var(--dv-ink)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>02</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">How it works</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">9 agents. One case.</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-[var(--dv-mute)] sm:text-[21px]">Every step is a real agent talking over the Fetch.ai Agent Chat Protocol. The <span class="bg-[var(--dv-lime)] px-1">bought</span> ones came from 3 different marketplace sellers.</p>
+      </div>
+      <div id="pipe" class="grid gap-px border-2 border-[var(--dv-ink)] bg-[var(--dv-ink)] sm:grid-cols-2 lg:grid-cols-4">
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">01 · ours</div><div class="mt-3 text-[18px] font-semibold">📨 Refund Hunter</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Reads your email in ASI:One, runs the case</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">02 · bought</div><div class="mt-3 text-[18px] font-semibold">🔒 Redactor</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Masks email, phone, booking code first</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">03 · ours</div><div class="mt-3 text-[18px] font-semibold">⚖️ Rules Judge</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">US DOT · EU261 · UK261 · Canada APPR</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">04 · ours ×2</div><div class="mt-3 text-[18px] font-semibold">🌤️ Weather Witnesses</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Official METAR at both airports</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">05 · bought</div><div class="mt-3 text-[18px] font-semibold">📡 Current Weather</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Live airport conditions</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">06 · bought</div><div class="mt-3 text-[18px] font-semibold">✅ FactPulse</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Fact-checks the airline's excuse</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">07 · ours</div><div class="mt-3 text-[18px] font-semibold">✈️ Airline Desk</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">A stubborn airline agent, 3 rounds</p></div>
+        <div class="node bg-[var(--dv-panel)] p-5 transition-colors duration-300" style="transition-timing-function:steps(3)"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">08 · ours</div><div class="mt-3 text-[18px] font-semibold">🏛️ Ombudsman</div><p class="mt-1 text-[14px] text-[var(--dv-mute)]">Neutral ruling + claim letter</p></div>
+      </div>
+      <div class="mt-6 flex items-center gap-4">
+        <div class="h-5 flex-1 border-2 border-[var(--dv-ink)] bg-[var(--dv-panel)]"><div id="pbar" class="dv-checker h-full" style="width:0;color:var(--dv-hot);transition:width 600ms steps(6)"></div></div>
+        <div class="dv-silk w-56 text-right text-[11px]" id="pstep">waiting for a case…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 FIGHT -->
+  <section id="fight" class="relative border-t-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>03</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">The fight</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">3 rounds. The airline folds.</h2>
+      </div>
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+        <div class="dv-card overflow-hidden">
+          <div class="flex h-9 items-center gap-2 border-b border-[var(--dv-line)] bg-[var(--dv-bg2)] px-3">
+            <span class="size-2 bg-[var(--dv-dim)]"></span><span class="size-2 bg-[var(--dv-dim)]"></span><span class="size-2 bg-[var(--dv-dim)]"></span>
+            <span class="ml-2 truncate font-mono text-[11px] text-[var(--dv-mute)]">asi1.ai · @refund-hunter · UA 1234 SFO→JFK</span>
+          </div>
+          <div id="chat" class="space-y-3 p-5">
+            <div class="msg border border-[var(--dv-line)] bg-[var(--dv-bg)] p-3 text-[14.5px]"><div class="dv-silk mb-1 text-[10px] text-[var(--dv-mute)]">Round 1 · Airline</div>"Cancelled due to weather. We can offer a $200 travel voucher."</div>
+            <div class="msg ml-10 border-2 border-[var(--dv-ink)] bg-[var(--dv-panel)] p-3 text-[14.5px]"><div class="dv-silk mb-1 text-[10px] text-[var(--dv-hot-ink)]">Refund Hunter</div>Cash, not vouchers. 14 CFR Part 260: cancelled means refunded.</div>
+            <div class="msg border border-[var(--dv-line)] bg-[var(--dv-bg)] p-3 text-[14.5px]"><div class="dv-silk mb-1 text-[10px] text-[var(--dv-mute)]">Round 2 · Airline</div>"Conditions at the hub were difficult. $300 voucher + 5,000 miles."</div>
+            <div class="msg ml-10 border-2 border-[var(--dv-ink)] bg-[var(--dv-panel)] p-3 text-[14.5px]"><div class="dv-silk mb-1 text-[10px] text-[var(--dv-hot-ink)]">Refund Hunter</div>Official METAR: SFO clear, JFK clear. 10 mile visibility at both.</div>
+            <div class="msg border border-[var(--dv-line)] bg-[var(--dv-bg)] p-3 text-[14.5px]"><div class="dv-silk mb-1 text-[10px] text-[var(--dv-mute)]">Round 3 · Airline</div>"We've reviewed the weather data. Issuing a full $389 cash refund."</div>
+            <div class="msg flex items-center gap-3 border-2 border-[var(--dv-ink)] bg-[var(--dv-lime)] p-3 text-[15px] font-semibold"><span class="dv-silk bg-[var(--dv-ink)] px-1.5 py-0.5 text-[10px] text-[var(--dv-lime)]">Ruling</span>Ombudsman: PASSENGER · $389 cash</div>
+          </div>
+        </div>
+        <div id="bars" class="dv-card p-6">
+          <div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">What the airline offered</div>
+          <div class="mt-2 text-[20px] font-semibold">Round by round</div>
+          <div class="mt-8 space-y-5">
+            <div class="grid grid-cols-[84px_1fr] items-center gap-3"><div class="text-right text-[14px] font-medium">Round 1</div><div class="flex items-center gap-2"><div class="bar h-6 border" style="width:0;border-color:var(--dv-dim);transition:width 1100ms steps(12)" data-w="42"><div class="dv-checker h-full w-full" style="color:var(--dv-dim)"></div></div><span class="dv-num text-[20px] text-[var(--dv-mute)]">$200 voucher</span></div></div>
+            <div class="grid grid-cols-[84px_1fr] items-center gap-3"><div class="text-right text-[14px] font-medium">Round 2</div><div class="flex items-center gap-2"><div class="bar h-6 border" style="width:0;border-color:var(--dv-hot);transition:width 1100ms steps(12)" data-w="60"><div class="dv-checker h-full w-full" style="color:var(--dv-hot)"></div></div><span class="dv-num text-[20px] text-[var(--dv-hot-ink)]">$300 + miles</span></div></div>
+            <div class="grid grid-cols-[84px_1fr] items-center gap-3"><div class="text-right text-[14px] font-medium">Round 3</div><div class="flex items-center gap-2"><div class="bar h-6 border" style="width:0;border-color:var(--dv-ink);transition:width 1100ms steps(12)" data-w="76"><div class="dv-checker h-full w-full" style="color:var(--dv-ink)"></div></div><span class="dv-num text-[20px]">$389 cash</span></div></div>
+          </div>
+          <p class="dv-silk mt-8 text-[10px] text-[var(--dv-mute)]">vouchers expire and lock you to one airline · cash goes back to your card</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 EVIDENCE -->
+  <section id="evidence" class="relative border-t-2 border-[var(--dv-ink)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>04</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">The evidence</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">"Weather," they said.<br>The sky said <span class="text-[var(--dv-hot-ink)]">no</span>.</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-[var(--dv-mute)] sm:text-[21px]">Weather witnesses pull the official aviation weather report (METAR) for both airports at the scheduled departure time.</p>
+      </div>
+      <div class="rise-group grid gap-px border border-[var(--dv-line)] bg-[var(--dv-line)] md:grid-cols-2">
+        <div class="dv-rise bg-[var(--dv-bg)] p-6">
+          <div class="flex items-center justify-between"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">Origin · Dec 14 · 6 PM</div><span class="dv-silk bg-[var(--dv-lime)] px-1.5 py-0.5 text-[10px] text-[#0b0b0a] ring-1 ring-[var(--dv-ink)]">Clear</span></div>
+          <div class="dv-pixel mt-3 text-[64px] font-bold leading-none">SFO</div>
+          <div class="mt-6 grid grid-cols-3 gap-px border border-[var(--dv-line)] bg-[var(--dv-line)]">
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Visibility</div><div class="dv-num text-[24px]">10 mi</div></div>
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Wind</div><div class="dv-num text-[24px]">6 kt</div></div>
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Weather</div><div class="dv-num text-[24px]">none</div></div>
+          </div>
+          <code class="mt-4 block font-mono text-[12px] text-[var(--dv-mute)]">METAR KSFO 140256Z 19003KT 10SM CLR 11/02 A3030</code>
+        </div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6">
+          <div class="flex items-center justify-between"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">Destination · same time</div><span class="dv-silk bg-[var(--dv-lime)] px-1.5 py-0.5 text-[10px] text-[#0b0b0a] ring-1 ring-[var(--dv-ink)]">Clear</span></div>
+          <div class="dv-pixel mt-3 text-[64px] font-bold leading-none">JFK</div>
+          <div class="mt-6 grid grid-cols-3 gap-px border border-[var(--dv-line)] bg-[var(--dv-line)]">
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Visibility</div><div class="dv-num text-[24px]">10 mi</div></div>
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Wind</div><div class="dv-num text-[24px]">8 kt</div></div>
+            <div class="bg-[var(--dv-panel)] p-3"><div class="dv-silk text-[9px] text-[var(--dv-mute)]">Weather</div><div class="dv-num text-[24px]">none</div></div>
+          </div>
+          <code class="mt-4 block font-mono text-[12px] text-[var(--dv-mute)]">METAR KJFK 140251Z 17003KT 10SM SCT140 BKN250 09/08</code>
+        </div>
+      </div>
+      <div class="mt-8 inline-flex items-center gap-3 border-2 border-[var(--dv-ink)] bg-[var(--dv-panel)] px-4 py-3"><span class="dv-blink size-2 bg-[var(--dv-hot)]"></span><span class="dv-pixel text-[26px] font-semibold">Weather excuse: <span class="text-[var(--dv-hot-ink)]">false</span></span></div>
+    </div>
+  </section>
+
+  <!-- 05 RULES -->
+  <section class="relative border-t-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>05</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">Four rulebooks</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">Wherever you flew.</h2>
+      </div>
+      <div class="rise-group grid gap-px border border-[var(--dv-line)] bg-[var(--dv-line)] md:grid-cols-4">
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">🇺🇸 US DOT</div><div class="dv-num mt-4 text-[36px] leading-none">100% cash</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">Cancelled or 3h+ change (6h+ intl). Any cause. 14 CFR Part 260</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">🇪🇺 EU261</div><div class="dv-num mt-4 text-[36px] leading-none">€250–600</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">3h+ late or cancelled, by distance. Not for truly severe weather</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">🇬🇧 UK261</div><div class="dv-num mt-4 text-[36px] leading-none">£220–520</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">Same structure as EU261, paid in pounds</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">🇨🇦 Canada APPR</div><div class="dv-num mt-4 text-[36px] leading-none">CA$400–1k</div><p class="mt-4 text-[14px] text-[var(--dv-mute)]">3h, 6h, 9h+ delays within the airline's control</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 MARKET -->
+  <section id="market" class="relative border-t-2 border-[var(--dv-ink)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>06</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">Built with the marketplace</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">3 agents bought.<br>3 different sellers.</h2>
+        <p class="mt-5 text-[18px] leading-relaxed text-[var(--dv-mute)] sm:text-[21px]">Called agent-to-agent, live, on every case.</p>
+      </div>
+      <div class="rise-group grid gap-px border-2 border-[var(--dv-ink)] bg-[var(--dv-ink)] md:grid-cols-3">
+        <div class="dv-rise bg-[var(--dv-panel)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">@nianniaw</div><div class="mt-3 text-[20px] font-semibold">🔒 Need-to-Know Redactor</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Strips personal data before any AI sees your email.</p></div>
+        <div class="dv-rise bg-[var(--dv-panel)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">@dbakhru</div><div class="mt-3 text-[20px] font-semibold">📡 Current Weather Data</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Live METAR in plain English for the departure airport.</p></div>
+        <div class="dv-rise bg-[var(--dv-panel)] p-6"><div class="dv-silk text-[10px] text-[var(--dv-hot-ink)]">@msmolkin</div><div class="mt-3 text-[20px] font-semibold">✅ FactPulse</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Independent check of the airline's weather claim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 MODEL + CTA -->
+  <section class="relative border-t-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]">
+    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-8 sm:py-36">
+      <div class="mb-12 max-w-4xl">
+        <div class="dv-silk mb-4 flex items-center gap-3 text-[12px] text-[var(--dv-hot-ink)]"><span>07</span><span class="h-px w-8 bg-[var(--dv-hot)]"></span><span class="text-[var(--dv-mute)]">Business model</span></div>
+        <h2 class="dv-pixel text-[38px] font-semibold leading-[1.02] sm:text-[60px]">Free unless you <span class="bg-[var(--dv-lime)] px-1">win</span>.</h2>
+      </div>
+      <div class="rise-group grid gap-px border border-[var(--dv-line)] bg-[var(--dv-line)] md:grid-cols-3">
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-num text-[40px]">1</div><div class="mt-2 text-[20px] font-semibold">Paste your email</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Message @refund-hunter in ASI:One. No app, no sign-up.</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-num text-[40px]">2</div><div class="mt-2 text-[20px] font-semibold">Get your ruling</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Amount owed, evidence, the 3-round fight, a ready claim letter. It can read it out loud.</p></div>
+        <div class="dv-rise bg-[var(--dv-bg)] p-6"><div class="dv-num text-[40px]">3</div><div class="mt-2 text-[20px] font-semibold">Pay only if paid</div><p class="mt-2 text-[14px] text-[var(--dv-mute)]">Tap "I got paid" and settle a small fee via the Fetch.ai Payment Protocol.</p></div>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-2">
+        <span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">uAgents</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">Agentverse</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">ASI:One</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">Chat Protocol</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">Payment Protocol</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">Cards</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">Runware voice</span><span class="dv-silk border border-[var(--dv-ink)] bg-[var(--dv-panel)] px-2 py-1 text-[10px]">aviationweather.gov</span>
+      </div>
+      <div class="mt-16 flex flex-wrap items-center gap-6">
+        <a href="https://asi1.ai" target="_blank" class="dv-cta">Try @refund-hunter <span class="dv-arrow">→</span></a>
+        <span class="text-[15px] text-[var(--dv-mute)]">Stop accepting vouchers.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t-2 border-[var(--dv-ink)] bg-[var(--dv-bg)]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-8 text-[12.5px] text-[var(--dv-mute)] sm:px-8">
+      <span class="flex items-center gap-2"><svg class="size-4 pmark" viewBox="0 0 8 8" shape-rendering="crispEdges"></svg><span class="dv-pixel text-[14px] text-[var(--dv-ink)]">Refund Hunter</span></span>
+      <span>Built at AgentVerse Winterhack, Dec 18 2026 · not legal advice</span>
+      <a href="https://github.com/Akmalchan/refund-hunter" target="_blank" class="ml-auto underline decoration-dotted underline-offset-4 hover:text-[var(--dv-ink)]">github.com/Akmalchan/refund-hunter</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+// 8x8 pixel plane mark
+const PLANE=["...XX...","...XX...","..XXXX..","XXXXXXXX","XXXXXXXX","...XX...","..XXXX..","..X..X.."];
+document.querySelectorAll('.pmark').forEach(s=>{PLANE.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='X'){const e=document.createElementNS('http://www.w3.org/2000/svg','rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',1);e.setAttribute('height',1);e.setAttribute('fill','#ff4a14');s.appendChild(e);}}));});
+
+// in-view helper
+const onSeen=(el,fn,th=.3)=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){fn();io.disconnect();}},{threshold:th});io.observe(el);};
+
+// stepped tickers
+document.querySelectorAll('[data-tick]').forEach(el=>onSeen(el,()=>{const to=+el.dataset.tick,t0=performance.now(),ms=1200,steps=24;
+  (function f(t){const k=Math.min(1,(t-t0)/ms),s=Math.floor(k*steps)/steps;el.textContent=Math.round(to*(1-Math.pow(1-s,3)));if(k<1)requestAnimationFrame(f);})(t0);},.6));
+
+// rise groups
+document.querySelectorAll('.rise-group').forEach(g=>onSeen(g,()=>[...g.querySelectorAll('.dv-rise')].forEach((r,i)=>setTimeout(()=>r.classList.add('dv-in'),i*120)),.2));
+
+// pipeline
+const nodes=[...document.querySelectorAll('#pipe .node')],pbar=document.getElementById('pbar'),pstep=document.getElementById('pstep');
+const names=['case opened','personal data masked','law checked','weather pulled · SFO + JFK','live weather checked','excuse fact-checked','3 rounds with the airline','verdict: $389 cash'];
+onSeen(document.getElementById('pipe'),()=>nodes.forEach((n,i)=>setTimeout(()=>{n.classList.add('step-on');pbar.style.width=((i+1)/nodes.length*100)+'%';pstep.textContent=names[i];},i*850)),.4);
+
+// chat + bars
+onSeen(document.getElementById('chat'),()=>document.querySelectorAll('#chat .msg').forEach((m,i)=>setTimeout(()=>m.classList.add('show'),i*900)),.3);
+onSeen(document.getElementById('bars'),()=>document.querySelectorAll('#bars .bar').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',300+i*900)),.4);
+
+// Deja View dither field (WebGL), copied from DitherField.tsx
+(function(){
+const PX=3,canvas=document.getElementById('dither'),gl=canvas.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
+const VERT=`attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+const FRAG=`precision mediump float;uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;
+float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return v; }
+float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
+float bayer4(vec2 a){ return bayer2(0.5 * a) * 0.25 + bayer2(a); }
+float bayer8(vec2 a){ return bayer4(0.5 * a) * 0.25 + bayer2(a); }
+void main(){ vec2 uv = gl_FragCoord.xy / uRes; float asp = uRes.x / uRes.y; vec2 p = vec2(uv.x * asp, uv.y) * 2.4; float t = uTime * 0.035;
+  vec2 q = vec2(fbm(p + vec2(t, 0.0)), fbm(p + vec2(5.2, 1.3) - t)); float f = fbm(p + 2.2 * q + vec2(0.6 * t, -0.4 * t));
+  vec2 c = (uv - vec2(0.74, 0.52)) * vec2(asp, 1.0); float lens = smoothstep(1.15, 0.05, length(c));
+  float ring = smoothstep(0.06, 0.0, abs(length(c) - 0.36)) * 0.35; float spot = smoothstep(0.38, 0.0, length((uv - uMouse) * vec2(asp, 1.0))) * 0.35;
+  float lum = f * f * 1.35 * (0.12 + 0.95 * lens) + ring * lens * 0.8 + spot; lum *= smoothstep(0.0, 0.35, uv.y); lum = clamp(lum, 0.0, 0.999);
+  float d = bayer8(gl_FragCoord.xy); float lv = lum * 3.0; float idx = floor(lv) + step(d, fract(lv));
+  vec3 col = vec3(0.953, 0.941, 0.910); if (idx >= 1.0) col = vec3(0.855, 0.835, 0.792); if (idx >= 2.0) col = vec3(0.55, 0.53, 0.49);
+  if (idx >= 3.0) col = (q.x > 0.64) ? vec3(1.0, 0.29, 0.078) : vec3(0.051, 0.051, 0.047); gl_FragColor = vec4(col, 1.0); }`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x;};
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return;gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const uRes=gl.getUniformLocation(prog,'uRes'),uTime=gl.getUniformLocation(prog,'uTime'),uMouse=gl.getUniformLocation(prog,'uMouse');
+const m={x:-2,y:-2,tx:-2,ty:-2};let last=0;const t0=performance.now();
+function resize(){const w=Math.max(1,Math.floor(canvas.clientWidth/PX)),h=Math.max(1,Math.floor(canvas.clientHeight/PX));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+function loop(now){requestAnimationFrame(loop);if(document.hidden||now-last<33)return;last=now;resize();m.x+=(m.tx-m.x)*.08;m.y+=(m.ty-m.y)*.08;
+  gl.uniform2f(uRes,canvas.width,canvas.height);gl.uniform1f(uTime,(now-t0)/1000);gl.uniform2f(uMouse,m.x,m.y);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+requestAnimationFrame(loop);
+addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();m.tx=(e.clientX-r.left)/r.width;m.ty=1-(e.clientY-r.top)/r.height;},{passive:true});
+})();
+</script>
+</body>
+</html>

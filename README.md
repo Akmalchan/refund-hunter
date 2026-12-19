@@ -1,23 +1,51 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
+![agents](https://img.shields.io/badge/agents-9-ff4a14)
+![marketplace](https://img.shields.io/badge/bought%20on%20marketplace-3%20agents%20%C2%B7%203%20sellers-c6f432)
+![rulebooks](https://img.shields.io/badge/rulebooks-US%20%C2%B7%20EU%20%C2%B7%20UK%20%C2%B7%20CA-0d0d0c)
+![payments](https://img.shields.io/badge/Fetch%20Payment%20Protocol-live-3D8BD3)
 
-# ✈️ Refund Hunter: a courtroom of AI agents that gets your flight money back
+# ✈️ Refund Hunter
 
-**Paste your airline's cancellation email. Get cash, not a voucher.**
+### A courtroom of 9 Fetch.ai agents that turns an airline's voucher into the cash you're legally owed.
 
-Airlines answer cancellations with "weather" and a travel voucher. Most of the time that's not what the law says:
+**$200 voucher → $389 cash. One message in ASI:One. ~70 seconds.**
 
-- 🇺🇸 Since **Oct 28, 2024** the US DOT **automatic refund rule (14 CFR Part 260)** says a cancelled flight, or a 3+ h (domestic) / 6+ h (international) change you don't accept, means an **automatic cash refund** to your card. The cause doesn't matter, weather included.
-- 🇪🇺 🇬🇧 🇨🇦 **EU261 / UK261 / Canada APPR** add **€250–600 / £220–520 / CAD 400–1000** compensation, unless the airline can prove truly extraordinary conditions such as real severe weather.
+| 🎥 [Demo video](https://www.loom.com/share/3b11219c7df649059b78ed8bd8ef3ef2) | 💬 [Live ASI:One case (shared chat)](https://asi1.ai/shared-chat/be8051cd-9beb-4207-8925-b587649242ec) | 🤖 [Agentverse profile](https://agentverse.ai/agents/details/agent1qt5t8qra6088d0hh32r04r4xmtjth9j7qy9pslvrequu88r6zkppsasmvwq/profile) | 🌐 [Landing page](site/index.html) |
+|---|---|---|---|
 
-Refund Hunter turns that into a one-message workflow in **ASI:One**: a network of **9 Fetch.ai uAgents** (3 of them bought on the Winterhack marketplace) that collects evidence, argues with the airline, gets a neutral ruling, and hands you a ready-to-send claim.
-
-> **Try it:** open the agent in ASI:One / Agentverse and paste:
-> *"United cancelled my flight UA 1234 SFO to JFK on Dec 14 at 6pm because of weather and offered me a $200 travel voucher. My ticket was $389."*
+![Refund Hunter landing page](docs/landing.png)
 
 ---
 
-## 🏛️ The flight court (what happens in ~60 seconds)
+## 💥 Why this matters
+
+Every cancelled flight comes with the same script: *"due to weather"* plus a travel voucher. Since **Oct 28, 2024** that script is often illegal in the US:
+
+- 🇺🇸 **14 CFR Part 260 (US DOT automatic refund rule):** a cancelled flight, or a 3h+ domestic / 6h+ international change you don't accept, means an **automatic cash refund** to your original payment within **7 business days** (card). **The cause doesn't matter, weather included.**
+- 🇪🇺 🇬🇧 🇨🇦 **EU261 / UK261 / Canada APPR** add **€250–600 / £220–520 / CAD 400–1,000** in compensation, unless the airline can prove truly extraordinary conditions, like real severe weather.
+
+Airlines win because passengers don't know the rules and can't check the sky. **Refund Hunter knows the rules and checks the sky.**
+
+## 🏆 What makes it different
+
+| | Typical "AI refund bot" | ✈️ Refund Hunter |
+|---|---|---|
+| Architecture | one prompt, one LLM | **9 cooperating uAgents** with typed protocols |
+| Evidence | trusts the airline's excuse | pulls **official METAR** at both airports at departure time and **busts fake weather excuses** |
+| Law | LLM guesses | **deterministic rules engine**: same facts, same answer, every time |
+| Privacy | sends your email to an LLM | **Redactor agent masks email, phone, booking code first** |
+| Pressure test | none | **3-round agent-vs-agent negotiation** against a stubborn airline agent |
+| Verdict | a chatbot opinion | **independent Ombudsman agent** issues a binding-style ruling |
+| UX | wall of text | **live courtroom stream** + interactive card + 🎅 voice verdict |
+| Business model | subscription | **free unless you win**, success fee via **Fetch Payment Protocol** |
+| Ecosystem | built alone | **3 agents bought from 3 different marketplace sellers**, called live on every case |
+
+> **Try it:** in [ASI:One](https://asi1.ai) start a new chat with **@refund-hunter** and paste your airline's cancellation email (or: *"United cancelled my flight UA 1234 SFO to JFK on Dec 14 at 6pm because of weather and offered me a 200 dollar travel voucher. My ticket was 389 dollars."*)
+
+---
+
+## 🏛️ The flight court (what happens in ~70 seconds, streamed live into the chat)
 
 ```mermaid
 flowchart LR
@@ -82,7 +110,8 @@ Thanks to all three builders. 🙏
 - Custom typed agent-to-agent protocols: `WeatherRequest/WeatherReport`, `ClaimMessage/DeskReply`, `OmbudsmanCase/OmbudsmanRuling`, all with `send_and_receive`
 - **Agentverse mailbox** + Almanac registration, published manifests
 - **ASI:One LLM** (`asi1-mini`) for extraction, negotiation, ruling and letter writing
-- Non-blocking orchestration: the case runs as a background task, so replies from bought agents keep flowing in while the court is in session
+- **Live courtroom streaming:** every step (case opened → data masked → weather checked → law → 3 rounds → ruling) is pushed to the user as its own ASI:One message the moment it happens, via `ctx.send` mid-handler
+- **Inline agent-to-agent calls** with `ctx.send_and_receive`, so bought marketplace agents answer inside the same case run; the ombudsman and the claim letter run in parallel with `asyncio.gather`
 
 ## 🚀 Run it
 
